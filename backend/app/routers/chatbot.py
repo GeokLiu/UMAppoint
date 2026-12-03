@@ -90,6 +90,7 @@ def chat_message(
     # Handle "who cancelled/requested cancellation?" before generic cancel FAQs.
     asks_who_cancelled = (
         "who" in question
+        and "approve" not in question
         and any(word in question for word in ("cancel", "cancellation"))
     ) or any(
         phrase in question
