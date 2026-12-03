@@ -92,6 +92,10 @@ export interface AppointmentOut {
   status: string;
   lecturer_note: string | null;
   student_request_reason: string | null;
+  reschedule_date?: string | null;
+  reschedule_start_time?: string | null;
+  reschedule_end_time?: string | null;
+  reschedule_location?: string | null;
   created_at: string | null;
   updated_at: string | null;
 }
@@ -180,6 +184,15 @@ async function req<T>(method: string, path: string, body?: unknown): Promise<T> 
 
   if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
+}
+
+export interface ChatReply {
+  answer: string;
+  suggestions: string[];
+}
+
+export async function apiSendChatMessage(message: string): Promise<ChatReply> {
+  return req<ChatReply>("POST", "/api/chat/message", { message });
 }
 
 // ── Auth ──────────────────────────────────────────────────────────────────────
@@ -339,4 +352,13 @@ export function fmtDate(d: string): string {
     month: "short",
     year: "numeric",
   });
+}
+
+
+export async function apiRequestCancellation(id: string, reason: string): Promise<AppointmentOut> {
+  return req<AppointmentOut>("POST", `/api/appointments/${id}/cancellation-request`, { reason });
+}
+
+export async function apiRequestReschedule(id: string, slotId: string, reason: string): Promise<AppointmentOut> {
+  return req<AppointmentOut>("POST", `/api/appointments/${id}/reschedule-request`, { slot_id: slotId, reason });
 }
