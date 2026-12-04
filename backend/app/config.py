@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -18,9 +19,12 @@ class Settings(BaseSettings):
 
     jwt_secret: str = "change-me-in-production-use-at-least-64-chars-secret-key-here"
     jwt_algorithm: str = "HS256"
-    jwt_expiry_minutes: int = 1440  # 24 hours
+    jwt_expiry_minutes: int = 1440
 
-    # Build the final connection string from parts if DB_URL not given
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+    gemini_timeout_seconds: int = 20
+
     @property
     def database_url(self) -> str:
         url = self.db_url
